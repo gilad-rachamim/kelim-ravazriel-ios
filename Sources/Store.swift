@@ -111,7 +111,9 @@ final class Store: ObservableObject {
     @Published var readDays: [Int] { didSet { persist(readDays, "readDays") } }
 
     init() {
-        halachot = Store.bundled("hy") ?? []
+        // בחלק מהקטעים נשאר פסיק מהחיתוך מהספר; הטקסט עצמו לא משתנה
+        let junk = CharacterSet(charactersIn: " ,.:;-").union(.whitespacesAndNewlines)
+        halachot = (Store.bundled("hy") ?? [Halacha]()).map { Halacha(t: $0.t, h: String($0.h.drop { $0.unicodeScalars.allSatisfy(junk.contains) }), o: $0.o) }
         offline = Store.bundled("qa") ?? []
         saved = Store.restore("saved") ?? []
         readDays = Store.restore("readDays") ?? []

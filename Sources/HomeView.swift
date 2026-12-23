@@ -102,6 +102,7 @@ struct HomeView: View {
             case "home": seenGuide = true
             case "search": seenGuide = true; path = [.search("נרות שבת")]
             case "halacha": seenGuide = true; path = [.halacha]
+            case "row": seenGuide = true; path = [.row(Row(id: 46700, title: "מישהי שנפטרה 12 דקות אחרי השקיעה", node: "02.05.01.04"))]
             default: if !seenGuide { guide = true }
             }
         }

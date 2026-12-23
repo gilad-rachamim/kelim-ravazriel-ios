@@ -258,8 +258,10 @@ struct GuideView: View {
             Text(pages[page].0).font(Theme.serif(28, .bold)).foregroundStyle(Theme.green)
             Text(pages[page].1).font(Theme.serif(19)).multilineTextAlignment(.center)
             Spacer()
-            Button(page == pages.count - 1 ? "מתחילים" : "הבא") {
+            Button {
                 if page == pages.count - 1 { dismiss() } else { withAnimation { page += 1 } }
+            } label: {
+                Text(page == pages.count - 1 ? "מתחילים" : "הבא").foregroundStyle(.white).padding(.horizontal, 20)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)

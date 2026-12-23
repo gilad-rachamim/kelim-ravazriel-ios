@@ -28,7 +28,7 @@ jobs:
           xcrun simctl launch "$DEVICE" com.hakelim.ravazriel
           sleep 15
           xcrun simctl io "$DEVICE" screenshot shots/1-guide.png
-          for SCREEN in home search halacha; do
+          for SCREEN in home search halacha row; do
             xcrun simctl terminate "$DEVICE" com.hakelim.ravazriel
             SIMCTL_CHILD_RA_SCREEN=$SCREEN xcrun simctl launch "$DEVICE" com.hakelim.ravazriel
             sleep 15
