@@ -121,7 +121,7 @@ final class Store: ObservableObject {
         }
     }
 
-    static func day(_ date: Date = .now) -> Int {
+    nonisolated static func day(_ date: Date = .now) -> Int {
         let local = date.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: date))
         return Int(floor(local / 86400))
     }
