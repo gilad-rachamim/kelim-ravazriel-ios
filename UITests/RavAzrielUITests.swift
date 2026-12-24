@@ -142,7 +142,7 @@ final class RavAzrielUITests: XCTestCase {
         XCTAssertTrue(firstRow.waitForExistence(timeout: 10))
         tap(firstRow)
         XCTAssertTrue(has("תשובת הרב"))
-        tap(app.buttons["שיתוף"].exists ? app.buttons["שיתוף"] : app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Share", "שיתוף", "שתף"])).firstMatch)
+        tap(button("שיתוף"))
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "share sheet did not open")
     }
 
