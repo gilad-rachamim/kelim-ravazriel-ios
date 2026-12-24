@@ -2,7 +2,12 @@ import Foundation
 
 /// תשובה מלאה מהאתר; נשמרת בטלפון אחרי הקריאה הראשונה
 enum Remote {
-    static let site = "https://ravazriel.co.il/"
+    static var site: String {
+        #if DEBUG
+        if let api = ProcessInfo.processInfo.environment["UITEST_API"] { return api }
+        #endif
+        return "https://ravazriel.co.il/"
+    }
 
     static func url(_ row: Row) -> URL { URL(string: "\(site)t-\(row.node).html#q\(row.id)")! }
 
