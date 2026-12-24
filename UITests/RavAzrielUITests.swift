@@ -24,12 +24,18 @@ final class RavAzrielUITests: XCTestCase {
         add(a)
     }
 
+    // טקסט עם ערך משתנה מקבל תווי כיווניות בלתי נראים (U+2068), ולכן מתעלמים מתווי Cf
+    private func like(_ part: String) -> NSPredicate {
+        let p = part.map { NSRegularExpression.escapedPattern(for: String($0)) }.joined(separator: "\\p{Cf}*")
+        return NSPredicate(format: "label MATCHES %@", "(?s).*\(p).*")
+    }
+
     private func text(_ part: String) -> XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+        app.staticTexts.matching(like(part)).firstMatch
     }
 
     private func button(_ part: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+        app.buttons.matching(like(part)).firstMatch
     }
 
     private func has(_ part: String, _ wait: TimeInterval = 20) -> Bool { text(part).waitForExistence(timeout: wait) }
